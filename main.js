@@ -322,8 +322,29 @@ const toraModal = LegoUI.createToraModal({
 const quizDataRaw = [
     {
         title: 'Q1. 四分位範囲 Q3 − Q1 の計算',
+        conceptCard: {"img": "./card_outlier_boxplot.jpg", "title": "⚖️ 1コマ図解：外れ値に弱い平均 vs びくともしない中央値", "caption": "巨大な外れ値（右端おにぎり）が乗ると平均（黄玉）は右へ大きく動くけど、中央のハムスター（中央値）は安定！"},
+        miniLab: {"type": "outlier"},
         text: '図の箱ひげ図（最小20・Q1=40・中央56・Q3=72・最大90）から四分位範囲を求めよ。',
-        svg: '<svg viewBox="0 0 380 62" width="100%" style="max-width:380px;"><line x1="50" y1="30" x2="330" y2="30" stroke="#FDBA74" stroke-width="2"/><rect x="130" y="16" width="120" height="28" fill="#7C2D12" stroke="#FACC15" stroke-width="2"/><line x1="190" y1="16" x2="190" y2="44" stroke="#FFF" stroke-width="2"/><text x="130" y="56" fill="#FDE047" font-size="10" text-anchor="middle">Q1=40</text><text x="250" y="56" fill="#FDE047" font-size="10" text-anchor="middle">Q3=72</text></svg>',
+        guideHint: '「箱の右端(Q3=72)」から「箱の左端(Q1=40)」を引き算しよう！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図1：5数要約（最小20・Q1=40・中央56・Q3=72・最大90）の箱ひげ図</div>
+        <div class="mock-vis-svg-box">
+            <svg viewBox="0 0 560 116" role="img" aria-label="最小20, Q1=40, 中央56, Q3=72, 最大90の箱ひげ図">
+                <rect x="0" y="0" width="560" height="116" rx="6" fill="#0B152B"/>
+                <line x1="80" y1="50" x2="480" y2="50" stroke="#FDBA74" stroke-width="2.5"/>
+                <line x1="80" y1="36" x2="80" y2="64" stroke="#FDBA74" stroke-width="2.5"/>
+                <line x1="480" y1="36" x2="480" y2="64" stroke="#FDBA74" stroke-width="2.5"/>
+                <rect x="194" y="28" width="182" height="44" rx="4" fill="#7C2D12" stroke="#FACC15" stroke-width="2.2"/>
+                <line x1="285" y1="28" x2="285" y2="72" stroke="#FFFFFF" stroke-width="2.5"/>
+                <text x="80" y="92" fill="#CBD5E1" font-size="11" text-anchor="middle">最小20</text>
+                <text x="194" y="92" fill="#FEF08A" font-size="11.5" font-weight="bold" text-anchor="middle">Q1=40</text>
+                <text x="285" y="92" fill="#FFFFFF" font-size="11" text-anchor="middle">中央56</text>
+                <text x="376" y="92" fill="#FEF08A" font-size="11.5" font-weight="bold" text-anchor="middle">Q3=72</text>
+                <text x="480" y="92" fill="#CBD5E1" font-size="11" text-anchor="middle">最大90</text>
+                <text x="285" y="18" fill="#FDE047" font-size="11" font-weight="bold" text-anchor="middle">← 箱全体の幅（Q3 − Q1）＝ 四分位範囲 →</text>
+            </svg>
+        </div>
+    </div>`,
         opts: ['四分位範囲は 20 である', '四分位範囲は 32 である', '四分位範囲は 50 である', '四分位範囲は 16 である'],
         ans: 1, exp: '四分位範囲 = Q3 − Q1 = 72 − 40 = 32 です。',
         elimReasons: {
@@ -335,7 +356,18 @@ const quizDataRaw = [
     {
         title: 'Q2. 範囲と平均値×の定義（2026年6月進研模試型）',
         text: '箱ひげ図における「範囲」および <code>×</code> 印の意味として正しいものはどれか。',
-        svg: '<svg viewBox="0 0 380 56" width="100%" style="max-width:380px;"><line x1="40" y1="28" x2="340" y2="28" stroke="#38BDF8" stroke-width="2"/><rect x="120" y="16" width="130" height="24" fill="#0E7490" stroke="#FFF"/><text x="205" y="33" fill="#EF4444" font-size="14" font-weight="bold">×</text></svg>',
+        guideHint: '「範囲」はデータ全体の広がり（一番右 − 一番左）、「四分位範囲」は箱の幅（Q3 − Q1）だよ！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📋 表2：箱ひげ図の記号・指標の意味一覧</div>
+        <table class="mock-tbl">
+            <thead><tr><th>指標 / 記号</th><th>意味・計算式</th></tr></thead>
+            <tbody>
+                <tr><td><strong>範囲</strong></td><td class="q-blank" data-reveal="最大値 − 最小値">［ ？ ］</td></tr>
+                <tr><td><strong>四分位範囲</strong></td><td>Q3（第3四分位数）− Q1（第1四分位数）</td></tr>
+                <tr><td><strong>箱の中の縦線 ／ ×印</strong></td><td>縦線＝中央値 ／ ×印＝平均値</td></tr>
+            </tbody>
+        </table>
+    </div>`,
         opts: ['範囲は最大と中央の差', '範囲は最大と最小の差', '範囲はQ3とQ1の差', '×印は中央値を表すよ'],
         ans: 1, exp: '範囲 = 最大値 − 最小値、×印は平均値を表します（Q3−Q1は四分位範囲）。',
         elimReasons: {
@@ -347,7 +379,21 @@ const quizDataRaw = [
     {
         title: 'Q3. 外れ値が追加された時の代表値',
         text: '図のように極端に大きな外れ値が1個加わったとき、最も適切な説明はどれか。',
-        svg: '<svg viewBox="0 0 380 52" width="100%" style="max-width:380px;"><circle cx="60" cy="26" r="5" fill="#38BDF8"/><circle cx="76" cy="26" r="5" fill="#38BDF8"/><circle cx="92" cy="26" r="5" fill="#38BDF8"/><circle cx="108" cy="26" r="5" fill="#38BDF8"/><circle cx="330" cy="26" r="6" fill="#EF4444"/><text x="330" y="46" fill="#FCA5A5" font-size="9" text-anchor="middle">外れ値</text></svg>',
+        guideHint: '極端に大きい1件が加わってもほとんど動かない「外れ値に強い代表値」を選ぼう！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図3：右端に外れ値が1件追加されたときの各指標の変化</div>
+        <div class="mock-vis-svg-box">
+            <svg viewBox="0 0 560 94" role="img" aria-label="外れ値1件追加時の分布図">
+                <rect x="0" y="0" width="560" height="94" rx="6" fill="#0B152B"/>
+                <line x1="36" y1="46" x2="524" y2="46" stroke="#64748B" stroke-width="2"/>
+                <circle cx="70" cy="46" r="7" fill="#38BDF8"/><circle cx="94" cy="46" r="7" fill="#38BDF8"/>
+                <circle cx="118" cy="46" r="7" fill="#38BDF8"/><circle cx="142" cy="46" r="7" fill="#38BDF8"/>
+                <circle cx="486" cy="46" r="9" fill="#EF4444" stroke="#FEF08A" stroke-width="2"/>
+                <text x="486" y="25" fill="#FCA5A5" font-size="11" font-weight="bold" text-anchor="middle">外れ値追加！</text>
+                <text x="280" y="78" fill="#FEF08A" font-size="10.5" text-anchor="middle">平均値・範囲・標準偏差 → 大きく変化 ／ 中央値・IQR → 動きにくい</text>
+            </svg>
+        </div>
+    </div>`,
         opts: ['平均値だけが動かず安定', '中央値は外れ値に強いよ', '範囲はまったく変化しない', '標準偏差が必ず半分になる'],
         ans: 1, exp: '極端な値があっても中央値と四分位範囲はほとんど動かないため外れ値に頑健です。',
         elimReasons: {
@@ -359,7 +405,22 @@ const quizDataRaw = [
     {
         title: 'Q4. 残差の箱ひげ図（2025プレ共テ型）',
         text: '図のような「残差の箱ひげ図」を読み取る際の正しい理解はどれか。',
-        svg: '<svg viewBox="0 0 380 54" width="100%" style="max-width:380px;"><line x1="190" y1="8" x2="190" y2="48" stroke="#FACC15" stroke-dasharray="4 3"/><rect x="130" y="18" width="110" height="20" fill="#7C2D12" stroke="#FDE047"/><text x="190" y="50" fill="#FDE047" font-size="9" text-anchor="middle">0</text></svg>',
+        guideHint: '残差 ＝ 「実測値 − 推定値（予測とのズレ）」！元の絶対量そのものは読み取れないよ。',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図4：残差の定義と 0 ラインの箱ひげ図</div>
+        <div class="mock-vis-svg-box">
+            <svg viewBox="0 0 560 100" role="img" aria-label="残差0ラインを基準にした箱ひげ図">
+                <rect x="0" y="0" width="560" height="100" rx="6" fill="#0B152B"/>
+                <line x1="280" y1="14" x2="280" y2="82" stroke="#FACC15" stroke-width="2" stroke-dasharray="5 3"/>
+                <line x1="120" y1="48" x2="430" y2="48" stroke="#FDBA74" stroke-width="2"/>
+                <rect x="190" y="32" width="170" height="32" rx="4" fill="#7C2D12" stroke="#FDE047" stroke-width="2"/>
+                <line x1="265" y1="32" x2="265" y2="64" stroke="#FFF" stroke-width="2.2"/>
+                <text x="280" y="94" fill="#FDE047" font-size="11" font-weight="bold" text-anchor="middle">残差 ＝ 0（予測ピッタリ）</text>
+                <text x="115" y="24" fill="#93C5FD" font-size="10" text-anchor="middle">− 予測より低い</text>
+                <text x="445" y="24" fill="#86EFAC" font-size="10" text-anchor="middle">＋ 予測より高い</text>
+            </svg>
+        </div>
+    </div>`,
         opts: ['販売数そのものを比較可', '残差は実測−推定のずれ', '中央値が大きいほど売れた', '外れ値は常に0を示すよ'],
         ans: 1, exp: '残差 = 実測値 − 推定値（予測誤差）です。元の販売数そのものは直接読めません。',
         elimReasons: {
@@ -371,7 +432,23 @@ const quizDataRaw = [
     {
         title: 'Q5. 平日vs週末の大小判定（2025年2月進研模試型）',
         text: '図のように「平日の最大値 ＜ 週末の最小値」となっているとき、確実に言えることはどれか。',
-        svg: '<svg viewBox="0 0 380 68" width="100%" style="max-width:380px;"><text x="20" y="24" fill="#38BDF8" font-size="10">平日</text><line x1="65" y1="20" x2="175" y2="20" stroke="#38BDF8" stroke-width="2"/><rect x="90" y="12" width="55" height="16" fill="#0E7490"/><text x="20" y="52" fill="#FACC15" font-size="10">週末</text><line x1="205" y1="48" x2="340" y2="48" stroke="#FACC15" stroke-width="2"/><rect x="235" y="40" width="70" height="16" fill="#B45309"/></svg>',
+        guideHint: '平日のいちばん大きい値ですら、週末のいちばん小さい値より左側（小さい）にあるよ！',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図5：平日と週末の箱ひげ図（一切重なりなし！）</div>
+        <div class="mock-vis-svg-box">
+            <svg viewBox="0 0 560 112" role="img" aria-label="平日の最大値が週末の最小値を下回る箱ひげ図">
+                <rect x="0" y="0" width="560" height="112" rx="6" fill="#0B152B"/>
+                <text x="46" y="38" fill="#38BDF8" font-size="12" font-weight="bold">平日</text>
+                <line x1="96" y1="34" x2="256" y2="34" stroke="#38BDF8" stroke-width="2.5"/>
+                <rect x="132" y="22" width="82" height="24" rx="3" fill="#0E7490" stroke="#7DD3FC" stroke-width="1.8"/>
+                <line x1="256" y1="16" x2="256" y2="92" stroke="#FACC15" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <text x="46" y="78" fill="#FACC15" font-size="12" font-weight="bold">週末</text>
+                <line x1="296" y1="74" x2="510" y2="74" stroke="#FACC15" stroke-width="2.5"/>
+                <rect x="346" y="62" width="108" height="24" rx="3" fill="#B45309" stroke="#FDE047" stroke-width="1.8"/>
+                <text x="276" y="102" fill="#FEF08A" font-size="10.5" font-weight="bold" text-anchor="middle">平日の最大値 ＜ 週末の最小値（完全分離）</text>
+            </svg>
+        </div>
+    </div>`,
         opts: ['平日の売上は週末より多い', '全平日が週末最小値を下回る', '平日と週末は同じ分布である', '週末の最大値より平日が上'],
         ans: 1, exp: '平日の最大値ですら週末の最小値より小さいため、すべての平日データが週末最小値を下回ります。',
         elimReasons: {
@@ -383,7 +460,22 @@ const quizDataRaw = [
     {
         title: 'Q6. 2組の箱ひげ図比較（2026本試験型）',
         text: '図の G1（広め）と G2（狭め）の比較として最も適切な記述はどれか。',
-        svg: '<svg viewBox="0 0 380 68" width="100%" style="max-width:380px;"><text x="20" y="24" fill="#FDBA74" font-size="10">G1</text><line x1="60" y1="20" x2="340" y2="20" stroke="#FDBA74" stroke-width="2"/><rect x="115" y="12" width="165" height="16" fill="#7C2D12"/><text x="20" y="52" fill="#86EFAC" font-size="10">G2</text><line x1="140" y1="48" x2="260" y2="48" stroke="#86EFAC" stroke-width="2"/><rect x="170" y="40" width="60" height="16" fill="#14532D"/></svg>',
+        guideHint: '「ひげ全体の長さ（範囲）」も「箱の幅（四分位範囲）」も G1 と G2 のどちらが大きいかな？',
+        svg: `<div class="mock-vis-wrap">
+        <div class="mock-vis-cap">📊 図6：G1 と G2 の箱ひげ図の広がり比較</div>
+        <div class="mock-vis-svg-box">
+            <svg viewBox="0 0 560 112" role="img" aria-label="G1が広くG2が狭い2組の箱ひげ図">
+                <rect x="0" y="0" width="560" height="112" rx="6" fill="#0B152B"/>
+                <text x="46" y="38" fill="#FDBA74" font-size="12" font-weight="bold">G1</text>
+                <line x1="88" y1="34" x2="510" y2="34" stroke="#FDBA74" stroke-width="2.5"/>
+                <rect x="166" y="22" width="248" height="24" rx="3" fill="#7C2D12" stroke="#FDBA74" stroke-width="1.8"/>
+                <text x="46" y="78" fill="#86EFAC" font-size="12" font-weight="bold">G2</text>
+                <line x1="208" y1="74" x2="394" y2="74" stroke="#86EFAC" stroke-width="2.5"/>
+                <rect x="252" y="62" width="94" height="24" rx="3" fill="#14532D" stroke="#86EFAC" stroke-width="1.8"/>
+                <text x="296" y="102" fill="#CBD5E1" font-size="10.5" text-anchor="middle">※ 箱ひげ図は25%区切りの分布形状のみを示し、データ個数は分からない</text>
+            </svg>
+        </div>
+    </div>`,
         opts: ['中央値は必ず平均値と一致', 'G1の方が散らばりが大きい', 'G2の最大値が一番大きいよ', '箱ひげ図で個数が確定する'],
         ans: 1, exp: '範囲も四分位範囲も G1 の方が大きいため、G1 の方がデータの散らばりが大きいです。',
         elimReasons: {
